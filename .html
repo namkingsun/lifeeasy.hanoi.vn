@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LifeEasy – Dịch Vụ Cuộc Sống & CNTT Tận Nơi Hà Nội</title>
+  <meta name="description" content="Dọn dẹp, sửa chữa, thú cưng, dạy kèm, máy tính, camera, mạng. Gọi 0915 383 896. Hà Nội 24/7.">
+
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Google Maps API -->
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap"></script>
+
+  <style>
+    /* === BASE STYLES === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; line-height: 1.6; color: #333; background: #f9f9fb; }
+    a { text-decoration: none; color: inherit; }
+    .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+
+    /* === TYPOGRAPHY & BUTTONS === */
+    h1, h2, h3 { font-family: 'Playfair Display', serif; margin-bottom: 1rem; }
+    h1 { font-size: 2.8rem; }
+    h2 { font-size: 2.2rem; text-align: center; color: #1a1a1a; margin-bottom: 1rem; }
+    .section-subtitle { text-align: center; color: #666; margin-bottom: 3rem; max-width: 700px; margin-left: auto; margin-right: auto; }
+    .btn {
+      display: inline-block; padding: 12px 28px; font-weight: 600; border-radius: 50px;
+      text-align: center; transition: all 0.3s ease; cursor: pointer; margin: 8px;
+    }
+    .btn-primary { background: #0077ff; color: white; }
+    .btn-primary:hover { background: #005ecb; transform: translateY(-2px); }
+    .btn-zalo { background: #00a2ff; color: white; }
+    .btn-hotline { background: #ff3b30; color: white; }
+    .btn-it { background: #28a745; color: white; }
+    .btn-it:hover { background: #1e7e34; }
+
+    /* === HERO === */
+    header {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1581093450021-63b30d3c3f6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover;
+      color: white; padding: 120px 0 100px; text-align: center;
+    }
+    .hero h1 { font-size: 3.2rem; margin-bottom: 1.5rem; }
+    .action-buttons { margin-top: 2rem; }
+
+    /* === FLOATING BTNS === */
+    .floating-btns {
+      position: fixed; bottom: 20px; right: 20px; z-index: 1000;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .floating-btns a {
+      width: 56px; height: 56px; border-radius: 50%; display: flex;
+      align-items: center; justify-content: center; font-size: 1.5rem;
+      color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: 0.3s;
+    }
+    .floating-btns a:hover { transform: scale(1.1); }
+    .zalo-btn { background: #00a2ff; }
+    .hotline-btn { background: #ff3b30; }
+
+    /* === BRANCH SELECTOR === */
+    #branches { padding: 80px 0; background: white; text-align: center; }
+    .branch-selector {
+      max-width: 600px; margin: 2rem auto; display: flex; flex-wrap: wrap;
+      gap: 10px; justify-content: center;
+    }
+    .branch-btn {
+      padding: 10px 20px; background: #f0f7ff; border: 2px solid #0077ff;
+      border-radius: 30px; font-weight: 600; cursor: pointer; transition: 0.3s;
+    }
+    .branch-btn.active, .branch-btn:hover { background: #0077ff; color: white; }
+    .branch-info {
+      margin-top: 2rem; padding: 25px; background: #f0f7ff; border-radius: 16px;
+      display: none; opacity: 0; transition: opacity 0.4s ease;
+    }
+    .branch-info.active { display: block; opacity: 1; }
+    .branch-info h3 { color: #0077ff; margin-bottom: 0.5rem; }
+    #branch-map { height: 400px; margin-top: 1.5rem; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+
+    /* === SERVICES GRID === */
+    .services-section { padding: 80px 0; }
+    #life-services { background: white; }
+    #it-services { background: #f8fff9; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px; margin-top: 2rem;
+    }
+    .service-card {
+      background: white; padding: 30px; border-radius: 16px; box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      text-align: center; transition: transform 0.3s ease;
+    }
+    .service-card:hover { transform: translateY(-8px); }
+    .service-card i { font-size: 2.8rem; margin-bottom: 1rem; }
+    .service-card h3 { margin-bottom: 1rem; color: #1a1a1a; }
+    .service-card .price { font-size: 1.1rem; font-weight: 700; color: #0077ff; margin-top: 1rem; }
+    .it-card i { color: #28a745; }
+
+    /* === BOOKING FORM === */
+    #booking-form { padding: 80px 0; background: #f0f7ff; }
+    .form-container {
+      max-width: 700px; margin: 0 auto; background: white; padding: 30px;
+      border-radius: 16px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    .form-group { margin-bottom: 1.5rem; }
+    label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #1a1a1a; }
+    input, textarea, select {
+      width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;
+      font-size: 1rem; transition: border 0.3s;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none; border-color: #0077ff; box-shadow: 0 0 0 3px rgba(0,119,255,0.1);
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .submit-btn {
+      background: #0077ff; color: white; padding: 14px 30px; border: none;
+      border-radius: 50px; font-weight: 600; cursor: pointer; width: 100%;
+      font-size: 1.1rem; transition: 0.3s;
+    }
+    .submit-btn:hover { background: #005ecb; }
+
+    /* === MAP === */
+    #map { height: 480px; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.1); margin-top: 2rem; }
+
+    /* === CTA & FOOTER === */
+    #cta { padding: 80px 0; background: linear-gradient(135deg, #0077ff, #28a745); color: white; text-align: center; }
+    #cta h2 { color: white; }
+    footer { background: #1a1a1a; color: #ccc; padding: 50px 0 20px; font-size: 0.9rem; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 2rem; }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .floating-btns { flex-direction: row; bottom: 15px; right: 15px; }
+      .floating-btns a { width: 50px; height: 50px; font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <h1>LifeEasy – Dịch Vụ Cuộc Sống & CNTT Tận Nơi</h1>
+      <p>Dọn dẹp, sửa chữa, thú cưng, máy tính, camera, mạng... <strong>Gọi 0915 383 896</strong></p>
+      <div class="action-buttons">
+        <a href="#booking-form" class="btn btn-primary">Đặt Lịch Ngay</a>
+        <a href="tel:0915383896" class="btn btn-hotline">Gọi: 0915 383 896</a>
+        <a href="https://zalo.me/0915383896" target="_blank" class="btn btn-zalo">Chat Zalo</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- FLOATING BUTTONS -->
+  <div class="floating-btns">
+    <a href="tel:0915383896" class="hotline-btn" title="0915 383 896"><i class="fas fa-phone"></i></a>
+    <a href="https://zalo.me/0915383896" target="_blank" class="zalo-btn" title="Chat Zalo"><i class="fab fa-zalo"></i></a>
+  </div>
+
+  <!-- BRANCHES BY DISTRICT -->
+  <section id="branches">
+    <div class="container">
+      <h2>Chọn Quận Của Bạn</h2>
+      <p style="text-align:center; max-width:700px; margin:0 auto 2rem;">Trung tâm gần bạn nhất – có mặt trong 30 phút!</p>
+      <div class="branch-selector">
+        <div class="branch-btn active" data-district="haibatrung">Hai Bà Trưng</div>
+        <div class="branch-btn" data-district="thanhxuan">Thanh Xuân</div>
+        <div class="branch-btn" data-district="caugiay">Cầu Giấy</div>
+        <div class="branch-btn" data-district="dongda">Đống Đa</div>
+      </div>
+
+      <div id="haibatrung" class="branch-info active">
+        <h3>Trung tâm Hai Bà Trưng</h3>
+        <p><strong>Địa chỉ:</strong> 27 Lạc Trung, P. Vĩnh Tuy, Q. Hai Bà Trưng</p>
+        <p><strong>Hotline:</strong> 0915 383 896</p>
+        <div id="branch-map"></div>
+      </div>
+
+      <div id="thanhxuan" class="branch-info">
+        <h3>Trung tâm Triều Khúc</h3>
+        <p><strong>Địa chỉ:</strong> 55A Ngõ 66B Triều Khúc, P. Thanh Xuân Nam</p>
+        <p><strong>Hotline:</strong> 0969 531 915</p>
+        <div id="branch-map"></div>
+      </div>
+      <!-- Thêm quận khác nếu cần -->
+    </div>
+  </section>
+
+  <!-- DỊCH VỤ CUỘC SỐNG (BAN ĐẦU) -->
+  <section id="life-services" class="services-section">
+    <div class="container">
+      <h2>Dịch Vụ Cuộc Sống</h2>
+      <p class="section-subtitle">Giúp bạn tiết kiệm thời gian, sống thoải mái hơn</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <i class="fas fa-broom"></i>
+          <h3>Dọn Dẹp Nhà Cửa</h3>
+          <p>Tổng vệ sinh, lau kính, giặt thảm, sofa – sạch sẽ trong 2 giờ</p>
+          <div class="price">Từ 200.000đ/giờ</div>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-tools"></i>
+          <h3>Sửa Chữa Điện Nước</h3>
+          <p>Ống nước, điện, điều hòa, máy giặt – thợ đến trong 30 phút</p>
+          <div class="price">Từ 150.000đ/lần</div>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-paw"></i>
+          <h3>Chăm Sóc Thú Cưng</h3>
+          <p>Dắt chó đi dạo, tắm rửa, cắt tỉa lông, trông giữ</p>
+          <div class="price">Từ 100.000đ/giờ</div>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-truck"></i>
+          <h3>Giao Hàng & Mua Hộ</h3>
+          <p>Mua sắm, giao đồ ăn, gửi hàng – nhanh chóng, an toàn</p>
+          <div class="price">Từ 50.000đ/chuyến</div>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-chalkboard-teacher"></i>
+          <h3>Dạy Kèm Tại Nhà</h3>
+          <p>Toán, Anh, Piano, vẽ – học 1-1 với giáo viên giỏi</p>
+          <div class="price">Từ 250.000đ/giờ</div>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-user-md"></i>
+          <h3>Chăm Sóc Người Già</h3>
+          <p>Hỗ trợ ăn uống, tắm rửa, đo huyết áp, trò chuyện</p>
+          <div class="price">Từ 180.000đ/giờ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DỊCH VỤ CNTT (MỚI) -->
+  <section id="it-services" class="services-section">
+    <div class="container">
+      <h2>Dịch Vụ CNTT & Kỹ Thuật Số</h2>
+      <p class="section-subtitle">Chuyên gia máy tính, camera, mạng – hỗ trợ tận nơi 24/7</p>
+      <div class="services-grid">
+        <div class="service-card it-card">
+          <i class="fas fa-laptop"></i>
+          <h3>Sửa Chữa Máy Tính</h3>
+          <p>PC, laptop, phần cứng, phần mềm, diệt virus, khôi phục dữ liệu</p>
+          <div class="price">Từ 150.000đ/lần – Miễn phí kiểm tra</div>
+          <a href="#booking-form" class="btn btn-it">Đặt Lịch Sửa PC</a>
+        </div>
+        <div class="service-card it-card">
+          <i class="fas fa-video"></i>
+          <h3>Hệ Thống Camera An Ninh</h3>
+          <p>Lắp đặt, bảo trì, camera IP, cloud, app xem từ xa</p>
+          <div class="price">Từ 350.000đ/camera</div>
+          <a href="#booking-form" class="btn btn-it">Lắp Camera</a>
+        </div>
+        <div class="service-card it-card">
+          <i class="fas fa-network-wired"></i>
+          <h3>Mạng LAN & WiFi</h3>
+          <p>Cài đặt, sửa lỗi, tối ưu tốc độ, WiFi Mesh</p>
+          <div class="price">Từ 200.000đ/lần</div>
+          <a href="#booking-form" class="btn btn-it">Sửa Mạng</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING FORM -->
+  <section id="booking-form">
+    <div class="container">
+      <h2>Đặt Lịch Dịch Vụ Ngay</h2>
+      <p style="text-align:center; max-width:700px; margin:0 auto 2rem;">Điền thông tin – chúng tôi gọi xác nhận trong 5 phút!</p>
+
+      <div class="form-container">
+        <form id="service-form" action="https://docs.google.com/forms/d/e/1FAIpQLSfYourFormID/formResponse" method="POST" target="_blank">
+          <div class="form-group">
+            <label for="service-type">Loại dịch vụ <span style="color:red;">*</span></label>
+            <select id="service-type" name="entry.111222333" required>
+              <option value="">Chọn dịch vụ</option>
+              <optgroup label="Dịch vụ cuộc sống">
+                <option value="Dọn dẹp nhà cửa">Dọn dẹp nhà cửa</option>
+                <option value="Sửa chữa điện nước">Sửa chữa điện nước</option>
+                <option value="Chăm sóc thú cưng">Chăm sóc thú cưng</option>
+                <option value="Giao hàng & mua hộ">Giao hàng & mua hộ</option>
+                <option value="Dạy kèm tại nhà">Dạy kèm tại nhà</option>
+                <option value="Chăm sóc người già">Chăm sóc người già</option>
+              </optgroup>
+              <optgroup label="Dịch vụ CNTT">
+                <option value="Sửa máy tính">Sửa máy tính (PC/Laptop)</option>
+                <option value="Lắp camera an ninh">Lắp camera an ninh</option>
+                <option value="Sửa mạng LAN/WiFi">Sửa mạng LAN/WiFi</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="issue">Mô tả chi tiết <span style="color:red;">*</span></label>
+            <textarea id="issue" name="entry.123456789" placeholder="Ví dụ: Máy tính không lên, cần kiểm tra..." required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date">Ngày hẹn <span style="color:red;">*</span></label>
+              <input type="date" id="date" name="entry.987654321" required>
+            </div>
+            <div class="form-group">
+              <label for="time">Giờ hẹn <span style="color:red;">*</span></label>
+              <input type="time" id="time" name="entry.112233445" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Họ tên <span style="color:red;">*</span></label>
+              <input type="text" id="name" name="entry.556677889" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">SĐT <span style="color:red;">*</span></label>
+              <input type="tel" id="phone" name="entry.443322110" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Địa chỉ <span style="color:red;">*</span></label>
+            <input type="text" id="address" name="entry.998877665" required>
+          </div>
+
+          <input type="hidden" id="district" name="entry.667788990" value="Hai Bà Trưng">
+
+          <button type="submit" class="submit-btn">
+            Gửi Yêu Cầu – Gọi Xác Nhận Ngay!
+          </button>
+        </form>
+      </div>
+
+      <div id="map"></div>
+    </div>
+  </section>
+
+  <!-- CTA & FOOTER -->
+  <section id="cta">...</section>
+  <footer>...</footer>
+
+  <!-- SCRIPT (giữ nguyên như cũ) -->
+  <script>
+    const locations = { /* ... */ };
+    let map, marker;
+    function initMap() { /* ... */ }
+    // Branch selector, min date, etc.
+  </script>
+
+</body>
+</html>
